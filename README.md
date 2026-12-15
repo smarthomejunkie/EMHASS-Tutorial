@@ -1,5 +1,9 @@
 # EMHASS home battery setup for Home Assistant
 
+[![Watch the video: I made my battery smarter with EMHASS](emhass-video-thumbnail.webp)](https://youtu.be/vUcSQza2PVk)
+
+**Watch the video on YouTube: [I made my battery smarter with EMHASS](https://youtu.be/vUcSQza2PVk)**
+
 Let [EMHASS](https://emhass.readthedocs.io/) plan when your home battery charges and discharges, and follow it on a dashboard. You do this with two prompts: you give them to an AI assistant, and it guides you through the work.
 
 | Step | Prompt | What you get |
