@@ -64,7 +64,7 @@ Create **one charge task and one discharge task** that cover the whole day, and 
 
 ## 2. Install the blueprints
 
-The blueprints are no longer in this repository and can no longer be imported from GitHub. Download the three `.yaml` files from Ko-fi (see the link in the [main readme](../README.md)) and copy them by hand.
+The blueprints are no longer in this repository and can no longer be imported from GitHub. Download the three `.yaml` files from [Ko-fi](https://ko-fi.com/s/da47fe47ac) and copy them by hand.
 
 1. Unzip the download if needed. You should have `emhass_calculate_plan.yaml`, `emhass_apply_plan.yaml` and `emhass_emergency_stop.yaml`.
 2. Copy them to the folder `config/blueprints/automation/smarthomejunkie/` of your Home Assistant. Create the folder if it does not exist. You can use the **File editor** or **Samba share** app, or **Studio Code Server**.

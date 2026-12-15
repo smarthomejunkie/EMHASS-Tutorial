@@ -45,7 +45,7 @@ The three automation blueprints come with step-by-step instructions, so you do n
 
 The blueprints are not stored in this repository. You can download them from Ko-fi:
 
-**[Download the EMHASS blueprints on Ko-fi](KO-FI-LINK-PLACEHOLDER)**
+**[Download the EMHASS blueprints on Ko-fi](https://ko-fi.com/s/da47fe47ac)**
 
 The download contains three blueprints and a readme that explains every step:
 
