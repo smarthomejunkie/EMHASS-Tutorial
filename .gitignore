@@ -1,2 +1,3 @@
-# Blueprints are not synced yet
-blueprints/
+blueprints/emhass_apply_plan.yaml
+blueprints/emhass_calculate_plan.yaml
+blueprints/emhass_emergency_stop.yaml
