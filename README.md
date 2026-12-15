@@ -39,7 +39,21 @@ You can run this step without step 1. The planned lines, the solar forecast and 
 
 ## Prefer to do it by hand?
 
-The folder [blueprints](blueprints/README.md) has three automation blueprints with step-by-step instructions. You do not need an AI assistant for those.
+The three automation blueprints come with step-by-step instructions, so you do not need an AI assistant for those. See the next section for the download.
+
+## Download the blueprints
+
+The blueprints are not stored in this repository. You can download them from Ko-fi:
+
+**[Download the EMHASS blueprints on Ko-fi](KO-FI-LINK-PLACEHOLDER)**
+
+The download contains three blueprints and a readme that explains every step:
+
+1. **EMHASS: calculate plan**: collects your prices, battery level and house usage every 15 minutes, sends them to EMHASS and publishes the plan.
+2. **EMHASS: apply plan to home battery**: reads the plan and tells your battery what to do.
+3. **EMHASS: emergency stop when plan is stale**: puts the battery back in the manufacturer's mode if no new plan arrives.
+
+To install them, place the three `.yaml` files in the `config/blueprints/automation/` folder of your Home Assistant, then go to **Settings > Automations & Scenes > Blueprints** and create an automation from each one.
 
 ---
 
