@@ -64,32 +64,9 @@ Create **one charge task and one discharge task** that cover the whole day, and 
 
 ## 2. Install the blueprints
 
-Pick one of the two ways.
+The blueprints are no longer in this repository and can no longer be imported from GitHub. Download the three `.yaml` files from Ko-fi (see the link in the [main readme](../README.md)) and copy them by hand.
 
-### Option A: import from GitHub (recommended)
-
-1. In Home Assistant, go to **Settings > Automations & scenes > Blueprints**.
-2. Click **Import blueprint**.
-3. Paste the URL of the blueprint file in this repository, for example:
-
-   ```
-   https://github.com/smarthomejunkie/emhass-setup/blob/main/blueprints/emhass_calculate_plan.yaml
-   ```
-
-4. Click **Preview**, then **Import blueprint**.
-5. Repeat for `emhass_apply_plan.yaml` and `emhass_emergency_stop.yaml`.
-
-Or click the buttons below:
-
-[![Import calculate plan](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fsmarthomejunkie%2Femhass-setup%2Fblob%2Fmain%2Fblueprints%2Femhass_calculate_plan.yaml) EMHASS: calculate plan
-
-[![Import apply plan](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fsmarthomejunkie%2Femhass-setup%2Fblob%2Fmain%2Fblueprints%2Femhass_apply_plan.yaml) EMHASS: apply plan to home battery
-
-[![Import emergency stop](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fsmarthomejunkie%2Femhass-setup%2Fblob%2Fmain%2Fblueprints%2Femhass_emergency_stop.yaml) EMHASS: emergency stop when plan is stale
-
-### Option B: copy the files by hand
-
-1. Download the three `.yaml` files from this repository.
+1. Unzip the download if needed. You should have `emhass_calculate_plan.yaml`, `emhass_apply_plan.yaml` and `emhass_emergency_stop.yaml`.
 2. Copy them to the folder `config/blueprints/automation/smarthomejunkie/` of your Home Assistant. Create the folder if it does not exist. You can use the **File editor** or **Samba share** app, or **Studio Code Server**.
 3. Go to **Settings > Automations & scenes > Blueprints**. The three blueprints are now in the list. If not, reload the page.
 
