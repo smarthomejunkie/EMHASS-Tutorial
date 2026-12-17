@@ -1,6 +1,6 @@
 # EMHASS setup prompt for Home Assistant
 
-How to use: paste everything below the line into an AI assistant that has access to your Home Assistant (for example Claude with a Home Assistant MCP server such as ha-mcp, or any assistant that can read and write your Home Assistant configuration). If your assistant has no access to Home Assistant, it will give you the exact steps and YAML to enter yourself.
+How to use: paste everything below the line into an AI assistant that has access to your Home Assistant (for example Claude with a Home Assistant MCP server such as ha-mcp, or any assistant that can read and write your Home Assistant configuration). If your assistant has no access to Home Assistant, it will give you the exact steps and YAML to enter yourself. Download the three EMHASS blueprints first (see the README) and attach their `.yaml` files to the same message; the prompt uses them when they are there, and still works without them.
 
 ---
 
@@ -56,6 +56,10 @@ Ask me these, in small groups, and wait for my answers. Do not continue until yo
 
 **Preferences**
 - Which charge level should the battery keep as a floor (default 20 percent)? Explain that this is a soft floor: below it, EMHASS pays a virtual penalty and charges back up.
+
+**The ready-made blueprints**
+- Phase 7 builds the three automations from three ready-made blueprints (`EMHASS: calculate plan`, `EMHASS: apply plan to home battery`, `EMHASS: emergency stop when plan is stale`). Check whether they are available: attached to this chat as `.yaml` files, pasted as text, or already installed in my Home Assistant (look under `smarthomejunkie/` in the blueprints). If so, tell me you will use them.
+- If they are not available, ask me once to download them (https://ko-fi.com/s/da47fe47ac), unzip the download and attach the three `.yaml` files to this chat. Wait for my answer. If I cannot or do not want to, say that phase 7 will build the automations by hand, and carry on: nothing else in this prompt depends on the blueprints.
 
 ## Phase 1: install what is needed
 
@@ -173,7 +177,7 @@ rest_command:
 ```
 Replace `<SOLAR_PART>` with `, "solar_forecast_kwp": <KWP>` if I have solar, and with nothing otherwise. `<FLOOR_FRACTION>` is the charge level the battery should end the planning window on (default 0.2). Explain what it does: EMHASS wants the battery to be at this level at the end of its planning window. A higher value keeps more reserve but can force charging at awkward times; a lower value lets the battery run emptier.
 
-   If I will use the ready-made blueprints (phase 7), the calculate-plan blueprint sends only `prices`, `soc` and `load`. Then write the horizon as a fixed number (`"prediction_horizon": 32`) and use `{{ prices }}` for `prod_price_forecast` too. That means the feed-in price is assumed equal to the purchase price. Tell me that, and if my real feed-in price differs a lot, offer to build the calculate-plan automation by hand instead (7.1) so it can send a separate `sell_prices` list.
+   If the ready-made blueprints are available (phase 0 and 7), the calculate-plan blueprint sends only `prices`, `soc` and `load`. Then write the horizon as a fixed number (`"prediction_horizon": 32`) and use `{{ prices }}` for `prod_price_forecast` too. That means the feed-in price is assumed equal to the purchase price. Tell me that, and if my real feed-in price differs a lot, offer to build the calculate-plan automation by hand instead (7.1) so it can send a separate `sell_prices` list.
 4. Check the configuration (Tools > YAML > Check configuration; called Developer tools before Home Assistant 2026.8). If this is my first `rest_command:` block, Home Assistant needs a restart to load it: ask me before you restart. If I already had one, reloading the REST commands is enough.
 
 Do not continue until `rest_command.emhass_mpc` and `rest_command.emhass_publish` exist as actions in my Home Assistant. Verify with your tools.
@@ -205,7 +209,7 @@ Report what you measured. If something does not work, find out why before you co
 
 Create three automations in Home Assistant. Use English names and descriptions so they are easy to share. Create them **disabled**, and enable them only after phase 8.
 
-**Ask me first whether I have the three ready-made blueprints** from the video description (download: https://ko-fi.com/s/da47fe47ac): `EMHASS: calculate plan`, `EMHASS: apply plan to home battery` and `EMHASS: emergency stop when plan is stale`. If I do, have me copy the three `.yaml` files to `config/blueprints/automation/smarthomejunkie/` (blueprints can no longer be imported from GitHub), reload the Blueprints page, and create the three automations from them with my entities from phases 2, 3 and 6. Their README explains every field. The calculate-plan blueprint only works with a price sensor that holds the coming prices as a list in one of its attributes. With a fixed price, or prices delivered another way, build the calculate-plan automation by hand (7.1); the other two blueprints can still be used. Keep "Stop following a plan older than" in the apply blueprint equal to "Plan is stale after" in the emergency stop (default 75 minutes). The apply blueprint expects a battery that is controlled through one charge task and one discharge task, each with an on/off switch and a power number, plus a work-mode select. If my battery works differently, or I have no blueprints, build the automations by hand as described below. The sections below also describe what the blueprints do, so use them to check the result.
+**Use the three ready-made blueprints when they are available** (you checked this in phase 0): `EMHASS: calculate plan`, `EMHASS: apply plan to home battery` and `EMHASS: emergency stop when plan is stale`. If they are not installed yet, install them first: with a tool that can save blueprints (for example ha-mcp), save the three attached files under `smarthomejunkie/` after asking me; otherwise have me copy the three `.yaml` files to `config/blueprints/automation/smarthomejunkie/` (blueprints can no longer be imported from GitHub) and reload the Blueprints page. Then create the three automations from them with my entities from phases 2, 3 and 6. Their README explains every field. If the blueprints are not available, build all three automations by hand as described in 7.1 to 7.3; the rest of this prompt works the same. The calculate-plan blueprint only works with a price sensor that holds the coming prices as a list in one of its attributes. With a fixed price, or prices delivered another way, build the calculate-plan automation by hand (7.1); the other two blueprints can still be used. Keep "Stop following a plan older than" in the apply blueprint equal to "Plan is stale after" in the emergency stop (default 75 minutes). The apply blueprint expects a battery that is controlled through one charge task and one discharge task, each with an on/off switch and a power number, plus a work-mode select. If my battery works differently, or I have no blueprints, build the automations by hand as described below. The sections below also describe what the blueprints do, so use them to check the result.
 
 ### 7.1 `EMHASS: calculate plan` (every 15 or 30 minutes, same as the step, and after a restart)
 

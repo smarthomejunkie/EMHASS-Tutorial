@@ -19,13 +19,15 @@ Let [EMHASS](https://emhass.readthedocs.io/) plan when your home battery charges
 - Claude with access to your Home Assistant: the Claude desktop app (Code tab) or Claude Code, with a Home Assistant MCP server connected, for example [ha-mcp](https://github.com/homeassistant-ai/ha-mcp).
 - For the dashboard: your Home Assistant `config` folder reachable from your computer, for example through the **Samba share** app.
 - A recent backup of Home Assistant.
+- The three EMHASS blueprints. Download them first, see [Download the blueprints](#download-the-blueprints).
 
 ## Step 1: set up EMHASS
 
-1. Open [EMHASS-setup-prompt.md](EMHASS-setup-prompt.md).
-2. Copy **everything below the first horizontal line**.
-3. Start a new session with your assistant, paste it and send it.
-4. Answer the questions. The assistant works in phases and asks your permission before it changes anything.
+1. [Download the blueprints](#download-the-blueprints) and unzip the download. You will attach the three `.yaml` files in step 4.
+2. Open [EMHASS-setup-prompt.md](EMHASS-setup-prompt.md).
+3. Copy **everything below the first horizontal line**.
+4. Start a new session with your assistant, **attach the three `.yaml` files**, paste the prompt and send it.
+5. Answer the questions. The assistant works in phases and asks your permission before it changes anything.
 
 No connection to Home Assistant? You can still use this prompt: the assistant then gives you the steps and YAML to enter yourself.
 
@@ -46,6 +48,8 @@ You can run this step without step 1. The planned lines, the solar forecast and 
 The three automation blueprints come with step-by-step instructions, so you do not need an AI assistant for those. See the next section for the download.
 
 ## Download the blueprints
+
+**Always download the blueprints first.** The setup prompt uses them to build your automations. Without them it still works, but then the assistant builds the automations by hand, which takes longer and is more likely to contain mistakes.
 
 The blueprints are not stored in this repository. You can download them from Ko-fi:
 
