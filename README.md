@@ -23,7 +23,7 @@ Let [EMHASS](https://emhass.readthedocs.io/) plan when your home battery charges
 
 ## Step 1: set up EMHASS
 
-1. [Download the blueprints](#download-the-blueprints) and unzip the download. You will attach the three `.yaml` files in step 4.
+1. [Download the blueprints](https://ko-fi.com/s/da47fe47ac) and unzip the download. You will attach the three `.yaml` files in step 4.
 2. Open [EMHASS-setup-prompt.md](EMHASS-setup-prompt.md).
 3. Copy **everything below the first horizontal line**.
 4. Start a new session with your assistant, **attach the three `.yaml` files**, paste the prompt and send it.
